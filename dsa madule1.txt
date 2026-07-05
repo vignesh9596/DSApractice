@@ -1,0 +1,158 @@
+1 Integer Relation Check
+n = int(input())
+m = int(input())
+
+# code here
+if n<m:
+    print("less")
+elif n==m:
+    print("equal")
+else:
+    print("greater")
+
+------
+2 Prime Check
+class Solution:
+    def isPrime(self, n):
+        # code here
+        
+        if n<=1:
+            return False
+        for i in range(2,int(n**0.5)+1):
+            if n%i==0:
+                return False
+        return True
+-----------
+3 Overlapping Rectangles
+class Solution(object):
+    def isRectangleOverlap(self, rec1, rec2):
+        """
+        :type rec1: List[int]
+        :type rec2: List[int]
+        :rtype: bool
+        """
+        if rec1[2]<=rec2[0] or rec2[2]<=rec1[0]:
+            return False
+        elif rec1[3]<=rec2[1] or rec2[3]<=rec2[1]:
+            return False
+        return True
+----------
+4 Triangle Pattern Printing
+n = int(input())
+
+# code here
+
+
+# code here
+for i in range(n):
+    for j in range(n):
+        if i>=j:
+            print(j+1,end=" ")
+    print()
+-------
+5 Binary to Decimal
+class Solution:
+	def binaryToDecimal(self, b):
+		# code here
+		
+		return int(b,2)
+--------
+6 GCD of Array 
+class Solution(object):
+    def findGCD(self, nums):
+        """
+        :type nums: List[int]
+        :rtype: int
+        """
+        a=min(nums)
+        b=max(nums)
+        while b:
+            a,b=b,a%b
+        return a
+----------
+7 Mobile numeric keypad
+class Solution:
+	def getCount(self, n):
+		# code here
+		
+        moves = {
+            0: [0, 8],
+            1: [1, 2, 4],
+            2: [2, 1, 3, 5],
+            3: [3, 2, 6],
+            4: [4, 1, 5, 7],
+            5: [5, 2, 4, 6, 8],
+            6: [6, 3, 5, 9],
+            7: [7, 4, 8],
+            8: [8, 5, 7, 9, 0],
+            9: [9, 6, 8]
+        }
+
+        dp = [1] * 10
+
+        for _ in range(2, n + 1):
+            new = [0] * 10
+            for d in range(10):
+                for nxt in moves[d]:
+                    new[d] += dp[nxt]
+            dp = new
+
+        return sum(dp)
+------------
+
+8 Triagle pattern
+n = int(input())
+
+# code here
+
+
+for i in range(1, n + 1):
+    print("* " * i)
+
+
+for i in range(n - 1, 0, -1):
+    print("* " * i)
+-------
+9 Count Primes (Sieve)
+class Solution(object):
+    def countPrimes(self, n):
+        """
+        :type n: int
+        :rtype: int
+        """
+        
+        
+        if n <= 2:
+            return 0
+        
+        is_prime = [True] * n
+        is_prime[0] = is_prime[1] = False
+
+        for i in range(2, int(n ** 0.5) + 1):
+            if is_prime[i]:
+                for j in range(i * i, n, i):
+                    is_prime[j] = False
+
+        return sum(is_prime)
+------
+10 power
+class Solution(object):
+    def myPow(self, x, n):
+        """
+        :type x: float  1
+        :type n: int
+        :rtype: float
+        """
+        if n==0:
+            return 1.0
+        if n<0:
+            x=1/x
+            n=-n
+        ans=1.0
+        while n > 0:
+            if n % 2 == 1:
+                ans *= x
+            x *= x
+            n //= 2
+
+        return ans
